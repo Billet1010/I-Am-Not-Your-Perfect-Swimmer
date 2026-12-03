@@ -1,0 +1,511 @@
+
+
+@font-face{
+
+  font-family: "MonteCarlo";
+  src: url(fonts/MonteCarlo-Regular.ttf);
+
+}
+
+@font-face{
+
+  font-family: "Boldonse";
+  src: url(fonts/Boldonse-Regular.ttf);
+
+}
+
+
+
+
+html{
+  font-size: 100vw;
+  scrollbar-width: none;
+  transition: 1s;
+}
+
+body{
+  background-color:  #C2B280;
+  margin:0;
+}
+
+/* color pallets  
+
+dark
+#303030
+
+green
+#ADFFAD
+
+gray
+#999999
+
+light blue
+#77DDDD
+
+*/
+#scrollbar{
+  position: fixed;
+  left: 97.5%;
+  width: 1%;
+  height: 90%;
+  top: 5%;
+  margin: 0;
+  z-index: 9999;
+}
+
+#bar{
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #77DDDD; 
+  border-radius: 0.5rem;
+  z-index: 200;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid #FFFFFF;
+
+}
+
+#bar:hover{
+  cursor: pointer;
+}
+
+
+#scroll{
+  position: absolute;
+  margin: 0;
+  top: -100%;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.5rem;
+  background-color: #FFFFFF;
+  z-index: 300;
+  pointer-events: none;
+  corner-shape: round;
+  
+}
+
+#fish{
+  position: absolute;
+  left: 0%;
+  width: 100%;
+  height: 2%;
+  top: 102%;
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  background-image: url("assets/scroll.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  z-index: 400;
+  pointer-events: none;
+
+  transition: 1s;
+  transform: rotate(0deg);
+
+}
+
+.screen{
+
+  position:absolute;
+  
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  left: 0;
+  overflow: hidden;
+
+}
+
+#title{
+  font-size: 0.05rem;
+  color: white;
+  text-align: center;
+  place-self: center;
+  width: 80%;
+}
+
+#container{
+  
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.025rem;
+}
+
+#container div{
+  line-height: 1;
+}
+
+.fontChange{
+
+  font-family: MonteCarlo;
+  letter-spacing: 0.005rem;
+  line-height: 1;
+
+}
+
+#waves{
+  position: absolute;
+  top: -10%;
+  left: 0;
+  width: 100vw;
+  line-height: 0;
+  z-index: 5000;
+  pointer-events: none;
+  transition: 1s;
+}
+
+#wave{
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: 1s;
+}
+
+#water{
+  position: absolute;
+  bottom: calc(100% - 2px);   /* tuck 2px behind the wave instead of butting up against it */
+  width: 100vw;
+  height: 500vh;
+  background-color: #77DDDD;
+  z-index: -1;    
+  transition: 1s;    
+}
+
+.slideTitle{
+
+  position: absolute;
+  width: 100%;
+  margin: 0;
+  height: 100%;
+  text-align: center;
+  color: white;
+  font-family: Boldonse;
+  font-size: 0.05rem;
+
+}
+
+.slideText{
+
+  position: relative;
+  margin: auto;
+  padding: 5%;
+  width: 80%;
+  height: 80%;
+  background-color: rgba(255, 255, 255, 0.5);
+  color: #303030;
+  border-radius: 0.01rem;
+  font-family: times new roman;
+  font-weight: bold;
+  font-size: 0.025rem;
+  overflow:hidden;
+
+}
+
+#slide1{
+
+  top: 0;
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  column-gap: 0.05rem;
+  background-color:  #C2B280;
+  z-index: 4000;
+
+}
+
+#image{
+  place-self: center;
+  width: 80%;
+  height: 80%;
+  background-image: url("assets/goggles.png");
+  background-size: contain;
+  background-position: center;
+  z-index: 6000;
+}
+
+#slide2{
+
+  top: 100%;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+  margin: 0;
+  gap: 0.01rem;
+
+}
+
+#slide21{
+
+  grid-column: 1 / 5;
+  grid-row: 1;
+  z-index: 6000;
+
+}
+
+#slide22{
+
+  grid-column: 1/3;
+  grid-row: 2/6;
+  z-index: 6000;
+
+}
+
+#slide23{
+
+  grid-column: 3/5;
+  grid-row: 2/6;
+  z-index: 6000;
+
+  background-image: url("assets/expectations.png");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  padding: 15%;
+
+}
+
+#slide3{
+
+  top: 200%;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+  margin: 0;
+  gap: 0.01rem;
+
+}
+
+#slide31{
+
+  grid-column: 1 / 5;
+  grid-row: 1;
+  z-index: 6000;
+
+}
+
+#slide32{
+
+  grid-column: 1/3;
+  grid-row: 2/6;
+  z-index: 6000;
+
+  background-image: url("assets/misunderstanding.png");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  padding: 15%;
+
+}
+
+#slide33{
+
+  grid-column: 3/5;
+  grid-row: 2/6;
+  z-index: 6000;
+
+}
+
+#slide4{  
+  top: 300%;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+  margin: 0;
+  gap: 0.01rem;
+}
+
+#slide41{
+
+  grid-column: 1 / 5;
+  grid-row: 1;
+  z-index: 6000;
+
+}
+
+#slide42{
+
+  grid-column: 1/3;
+  grid-row: 2/6;
+  z-index: 6000;
+
+}
+
+#slide43{
+
+  grid-column: 3/5;
+  grid-row: 2/6;
+  z-index: 6000;
+
+  background-image: url("assets/reality.png");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  padding: 15%;
+
+}
+
+#slide5{  
+  top: 400%;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+  margin: 0;
+  gap: 0.01rem;
+}
+
+#slide51{
+
+  grid-column: 1 / 5;
+  grid-row: 1;
+  z-index: 6000;
+
+}
+
+#slide52{
+
+  grid-column: 1/3;
+  grid-row: 2/6;
+  z-index: 6000;
+
+  background-image: url("assets/missingVoice.png");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+
+}
+
+#slide53{
+
+  grid-column: 3/5;
+  grid-row: 2/6;
+  z-index: 6000;
+
+}
+
+#slide6{
+  top: 500%;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+  margin: 0;
+  gap: 0.01rem;
+}
+
+#slide61{
+
+  grid-column: 1 / 5;
+  grid-row: 1;
+  z-index: 6000;
+
+}
+
+#slide62{
+
+  grid-column: 1/5;
+  grid-row: 2/4;
+  z-index: 6000;
+
+}
+
+
+#title span{
+  display: inline-block;
+  animation: pop 0.6s ease-out both;
+  animation-delay: calc(var(--i) * 0.2s);
+}
+
+#title span.fontChange{
+
+  display: inline-block;
+  animation: another 0.6s ease-out both;
+  animation-delay: calc(var(--j) * 0.1s + 3s);
+
+}
+
+@keyframes pop{
+  from{
+    color: white;
+  }
+  to{
+    color: #77DDDD;
+  }
+}
+
+@keyframes another{
+  from{
+    color: white;
+  }
+  to{
+    color: #F47174;
+  }
+}
+
+@keyframes pops{
+  from{
+    width: 0.0rem;
+    height: 0.0rem;
+  }
+  to{
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+
+#popout{
+  position: absolute;
+  margin: 0;
+  top: 0%;
+  left: 50%;
+  background-color: #ADFFAD;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  width: 0.0rem;
+  height: 0.0rem;
+  z-index: 1100;
+}
+
+
+#slideIn{
+  position: absolute;
+  margin: 0;
+  top: 50%;
+  left: 100%;
+  background-color: #77DDDD;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  width: 0.0rem;
+  height: 0.0rem;
+  z-index: 2100;
+}
+
+.classAnimation1{
+  animation-name: pops;
+  animation-duration: 2s;
+  animation-fill-mode: forwards;
+  animation-direction: normal;
+}
+.classAnimationReverse1{
+  animation-name: pops;
+  animation-duration: 1s;
+  animation-fill-mode: forwards;
+  animation-direction: reverse;
+}

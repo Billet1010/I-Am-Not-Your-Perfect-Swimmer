@@ -1,0 +1,10 @@
+Monochromatic Website with 3d effects and scrolling and stuff
+
+What I want: custom scrollbar 
+
+
+Start with title
+
+move 100vh to first thing with 3d effects
+
+transition: animation
